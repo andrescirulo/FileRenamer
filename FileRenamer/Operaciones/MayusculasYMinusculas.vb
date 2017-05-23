@@ -1,4 +1,6 @@
-﻿Public Class MayusculasYMinusculas
+﻿Imports System.Text.RegularExpressions
+
+Public Class MayusculasYMinusculas
     Inherits Operacion
 
     Public Overrides Property Nombre As String = Operaciones.MayusculasYMinusculas_Nombre
@@ -38,6 +40,10 @@
             tmpTexto = tmpTexto.Substring(0, tmpTexto.Length - 1)
             texto = tmpTexto
         Next
+
+        Dim capituloRegEx As New Regex("[sS](?:\d){1,2}[eE](?:\d){1,2}")
+        Dim match As Match = capituloRegEx.Match(texto)
+        texto = texto.Replace(match.Value, match.Value.ToUpper)
         Return texto & extension
     End Function
 
