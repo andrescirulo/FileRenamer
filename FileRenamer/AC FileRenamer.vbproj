@@ -112,7 +112,6 @@
     <Compile Include="Domain\Configuracion.vb" />
     <Compile Include="Domain\Mp3File.vb" />
     <Compile Include="Domain\RenombrarPreview.vb" />
-    <Compile Include="Domain\TagDragInfo.vb" />
     <Compile Include="Domain\EstadoMenuContextual.vb" />
     <Compile Include="Domain\FolderCheckElem.vb" />
     <Compile Include="Domain\ReemplazoElem.vb" />
@@ -389,14 +388,6 @@
     <Resource Include="Iconos\imagenes.png" />
     <Resource Include="Iconos\musica.png" />
     <Resource Include="Iconos\videos.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Iconos\cursor-open.cur">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Resource>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Iconos\cursor-open-sml.cur" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

@@ -4,9 +4,9 @@
 "ProjectType" = "8:{978C614F-708E-4E1A-B201-565925725DBA}"
 "IsWebType" = "8:FALSE"
 "ProjectName" = "8:FileRenamerSetup"
-"LanguageId" = "3:1033"
+"LanguageId" = "3:3082"
 "CodePage" = "3:1252"
-"UILanguageId" = "3:1033"
+"UILanguageId" = "3:3082"
 "SccProjectName" = "8:"
 "SccLocalPath" = "8:"
 "SccAuxPath" = "8:"
@@ -22,13 +22,13 @@
         "Entry"
         {
         "MsmKey" = "8:_0AF12C0C8B7F7026B0CF9760C43F1598"
-        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
+        "OwnerKey" = "8:_99E6D547FDCE4AECA2AAD1EB2C31F74E"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_0AF12C0C8B7F7026B0CF9760C43F1598"
-        "OwnerKey" = "8:_99E6D547FDCE4AECA2AAD1EB2C31F74E"
+        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -81,8 +81,26 @@
         }
         "Entry"
         {
+        "MsmKey" = "8:_647B61D1E7298CDA292EE1976E28309F"
+        "OwnerKey" = "8:_99E6D547FDCE4AECA2AAD1EB2C31F74E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
         "MsmKey" = "8:_6EEFB5BA805673155643B00D7E5D30B5"
         "OwnerKey" = "8:_3D35EDCC0F744C6AA736CCE8F950559A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_6EEFB5BA805673155643B00D7E5D30B5"
+        "OwnerKey" = "8:_99E6D547FDCE4AECA2AAD1EB2C31F74E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_6EEFB5BA805673155643B00D7E5D30B5"
+        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -107,6 +125,12 @@
         {
         "MsmKey" = "8:_AAD8E7AD9DE5976D490BA9227937270C"
         "OwnerKey" = "8:_3D35EDCC0F744C6AA736CCE8F950559A"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_AAD8E7AD9DE5976D490BA9227937270C"
+        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -154,55 +178,7 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_716CC39F2340FBD2314BE8C72FEAF94B"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_E51FCD189D4AC1FCE462D5313B6CA123"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_AAD8E7AD9DE5976D490BA9227937270C"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_0AF12C0C8B7F7026B0CF9760C43F1598"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_DEE922BB85E820152E6D5C9225FBFF99"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_6EEFB5BA805673155643B00D7E5D30B5"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_4EC48D1C7989F9AF348A94C21E62466F"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_41A2862C6ECF77EAEA5AB94BCD938BEE"
+        "OwnerKey" = "8:_EBF50D711864D4EC5CC9F56F2C8F3C27"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -214,13 +190,67 @@
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
-        "OwnerKey" = "8:_EBF50D711864D4EC5CC9F56F2C8F3C27"
+        "OwnerKey" = "8:_647B61D1E7298CDA292EE1976E28309F"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_41A2862C6ECF77EAEA5AB94BCD938BEE"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_273DE10BF2EDA9B0FF02C322A5009129"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
         "MsmKey" = "8:_UNDEFINED"
         "OwnerKey" = "8:_99E6D547FDCE4AECA2AAD1EB2C31F74E"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_4EC48D1C7989F9AF348A94C21E62466F"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_6EEFB5BA805673155643B00D7E5D30B5"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_DEE922BB85E820152E6D5C9225FBFF99"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_0AF12C0C8B7F7026B0CF9760C43F1598"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_AAD8E7AD9DE5976D490BA9227937270C"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_E51FCD189D4AC1FCE462D5313B6CA123"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_UNDEFINED"
+        "OwnerKey" = "8:_716CC39F2340FBD2314BE8C72FEAF94B"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -373,6 +403,11 @@
             "AssemblyAsmDisplayName" = "8:Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_0AF12C0C8B7F7026B0CF9760C43F1598"
+                    {
+                    "Name" = "8:Newtonsoft.Json.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:Newtonsoft.Json.dll"
             "TargetName" = "8:"
@@ -396,9 +431,14 @@
             {
             "AssemblyRegister" = "3:1"
             "AssemblyIsInGAC" = "11:FALSE"
-            "AssemblyAsmDisplayName" = "8:AC FileRenamer, Version=1.0.4.0, Culture=neutral, processorArchitecture=MSIL"
+            "AssemblyAsmDisplayName" = "8:AC FileRenamer, Version=1.1.0.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_273DE10BF2EDA9B0FF02C322A5009129"
+                    {
+                    "Name" = "8:AC FileRenamer.exe"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:AC FileRenamer.exe"
             "TargetName" = "8:"
@@ -425,6 +465,11 @@
             "AssemblyAsmDisplayName" = "8:FastDirectoryEnumerator, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_41A2862C6ECF77EAEA5AB94BCD938BEE"
+                    {
+                    "Name" = "8:FastDirectoryEnumerator.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:FastDirectoryEnumerator.dll"
             "TargetName" = "8:"
@@ -440,7 +485,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -451,6 +496,11 @@
             "AssemblyAsmDisplayName" = "8:Markdown.Xaml, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_4EC48D1C7989F9AF348A94C21E62466F"
+                    {
+                    "Name" = "8:Markdown.Xaml.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:Markdown.Xaml.dll"
             "TargetName" = "8:"
@@ -466,7 +516,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -477,6 +527,11 @@
             "AssemblyAsmDisplayName" = "8:Markdown.Xaml, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_4F79D6EAC9B96AD83F416147003B0E1D"
+                    {
+                    "Name" = "8:Markdown.Xaml.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:Markdown.Xaml.dll"
             "TargetName" = "8:"
@@ -516,6 +571,37 @@
             "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
+            "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_647B61D1E7298CDA292EE1976E28309F"
+            {
+            "AssemblyRegister" = "3:1"
+            "AssemblyIsInGAC" = "11:FALSE"
+            "AssemblyAsmDisplayName" = "8:FontAwesome.Net, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL"
+                "ScatterAssemblies"
+                {
+                    "_647B61D1E7298CDA292EE1976E28309F"
+                    {
+                    "Name" = "8:FontAwesome.Net.dll"
+                    "Attributes" = "3:512"
+                    }
+                }
+            "SourcePath" = "8:FontAwesome.Net.dll"
+            "TargetName" = "8:"
+            "Tag" = "8:"
+            "Folder" = "8:_14E1F260663946E1946779A74D653125"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_6EEFB5BA805673155643B00D7E5D30B5"
             {
             "AssemblyRegister" = "3:1"
@@ -523,6 +609,11 @@
             "AssemblyAsmDisplayName" = "8:taglib-sharp, Version=2.1.0.0, Culture=neutral, PublicKeyToken=db62eba44689b5b0, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_6EEFB5BA805673155643B00D7E5D30B5"
+                    {
+                    "Name" = "8:taglib-sharp.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:taglib-sharp.dll"
             "TargetName" = "8:"
@@ -549,6 +640,11 @@
             "AssemblyAsmDisplayName" = "8:System.Net.Http, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_716CC39F2340FBD2314BE8C72FEAF94B"
+                    {
+                    "Name" = "8:System.Net.Http.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:System.Net.Http.dll"
             "TargetName" = "8:"
@@ -575,6 +671,11 @@
             "AssemblyAsmDisplayName" = "8:FontAwesome.Net, Version=1.1.1.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_AAD8E7AD9DE5976D490BA9227937270C"
+                    {
+                    "Name" = "8:FontAwesome.Net.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:FontAwesome.Net.dll"
             "TargetName" = "8:"
@@ -601,6 +702,16 @@
             "AssemblyAsmDisplayName" = "8:policy.2.0.taglib-sharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=db62eba44689b5b0, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_ADAC11A16053BA54F9C8C2722827D782"
+                    {
+                    "Name" = "8:policy.2.0.taglib-sharp.dll"
+                    "Attributes" = "3:512"
+                    }
+                    "_C09C2412D54CAE266AACACEA34DCEA25"
+                    {
+                    "Name" = "8:policy.2.0.taglib-sharp.config"
+                    "Attributes" = "3:1"
+                    }
                 }
             "SourcePath" = "8:policy.2.0.taglib-sharp.dll"
             "TargetName" = "8:"
@@ -627,6 +738,11 @@
             "AssemblyAsmDisplayName" = "8:Syroot.Windows.IO.KnownFolders, Version=1.0.2.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_DEE922BB85E820152E6D5C9225FBFF99"
+                    {
+                    "Name" = "8:Syroot.Windows.IO.KnownFolders.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:Syroot.Windows.IO.KnownFolders.dll"
             "TargetName" = "8:"
@@ -642,7 +758,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:TRUE"
+            "Exclude" = "11:FALSE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -653,6 +769,11 @@
             "AssemblyAsmDisplayName" = "8:FastDirectoryEnumerator, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_E51FCD189D4AC1FCE462D5313B6CA123"
+                    {
+                    "Name" = "8:FastDirectoryEnumerator.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:FastDirectoryEnumerator.dll"
             "TargetName" = "8:"
@@ -679,6 +800,11 @@
             "AssemblyAsmDisplayName" = "8:Syroot.Windows.IO.KnownFolders, Version=1.0.2.0, Culture=neutral, processorArchitecture=MSIL"
                 "ScatterAssemblies"
                 {
+                    "_EBF50D711864D4EC5CC9F56F2C8F3C27"
+                    {
+                    "Name" = "8:Syroot.Windows.IO.KnownFolders.dll"
+                    "Attributes" = "3:512"
+                    }
                 }
             "SourcePath" = "8:Syroot.Windows.IO.KnownFolders.dll"
             "TargetName" = "8:"
@@ -758,7 +884,7 @@
         }
         "MsiBootstrapper"
         {
-        "LangId" = "3:1033"
+        "LangId" = "3:3082"
         "RequiresElevation" = "11:FALSE"
         }
         "Product"
@@ -766,7 +892,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:AC FileRenamer"
         "ProductCode" = "8:{5D314213-7949-448E-9377-9E81E500AFD2}"
-        "PackageCode" = "8:{BCA78FA8-06A3-49E7-870D-DF979B801599}"
+        "PackageCode" = "8:{B858E1E1-F150-4342-9443-92208BDA5941}"
         "UpgradeCode" = "8:{681E6A67-9FB8-4C66-B0FC-85DB96B8803A}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"

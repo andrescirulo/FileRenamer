@@ -141,7 +141,14 @@ Class RenombrarPage
                 Dim archInicial As String = lbl_carpeta.Content & arch
                 Dim archFinal As String = GetDirectorio(archInicial) & res
                 If (archInicial <> archFinal) Then
-                    My.Computer.FileSystem.RenameFile(archInicial, res)
+                    If (archInicial.ToLower = archFinal.ToLower) Then
+                        Dim tmp = res & "_tmp"
+                        Dim archTmp As String = GetDirectorio(archInicial) & tmp
+                        My.Computer.FileSystem.RenameFile(archInicial, tmp)
+                        My.Computer.FileSystem.RenameFile(archTmp, res)
+                    Else
+                        My.Computer.FileSystem.RenameFile(archInicial, res)
+                    End If
                 End If
             Next
 
