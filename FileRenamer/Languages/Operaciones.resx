@@ -228,4 +228,7 @@
   <data name="TodoAMinusculas_Descripcion" xml:space="preserve">
     <value>Converts all the filename to Lowercase</value>
   </data>
+  <data name="Enumerar_Desde" xml:space="preserve">
+    <value>From</value>
+  </data>
 </root>

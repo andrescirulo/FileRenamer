@@ -1,11 +1,13 @@
-﻿Public Class AgregarPadding
+﻿Imports FileRenamer
+
+Public Class AgregarPadding
     Inherits Operacion
 
     Public Overrides Property Nombre As String = Operaciones.AgregarPadding_Nombre
     Dim caracter As String
     Dim cantidad As Integer
 
-    Public Overrides Sub AcomodarFormulario(ByRef form As RenombrarPage)
+    Public Overrides Sub AcomodarFormulario(ByRef form As OperacionesContainer)
         form.lbl_op1.Visibility = Visibility.Visible
         form.lbl_op2.Visibility = Visibility.Visible
         form.lbl_op1.Content = Operaciones.AgregarPadding_Caracter
@@ -14,12 +16,12 @@
         form.txt_dest_reemp.Visibility = Visibility.Visible
     End Sub
 
-    Public Overrides Sub Armar(ByRef form As RenombrarPage)
+    Public Overrides Sub Armar(ByRef form As OperacionesContainer)
         caracter = form.txt_src_reemp.Text
         cantidad = form.txt_dest_reemp.Text
     End Sub
 
-    Public Overrides Function Operar(path As String) As String
+    Private Function OperarSimple(path As String) As String
         Dim index As Integer = path.LastIndexOf(".")
         Dim res As String = ""
         If index > 0 Then
@@ -52,5 +54,12 @@
 
     Public Overrides Function GetNewInstance() As Operacion
         Return New AgregarPadding
+    End Function
+
+    Public Overrides Function Operar(ByRef elems As List(Of RenombrarPreview)) As List(Of RenombrarPreview)
+        For Each elem In elems
+            elem.NombreNuevo = OperarSimple(elem.NombreNuevo)
+        Next
+        Return elems
     End Function
 End Class

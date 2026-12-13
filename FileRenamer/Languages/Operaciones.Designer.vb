@@ -21,7 +21,7 @@ Imports System
 '''<summary>
 '''  Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
 '''</summary>
-<Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0"),  _
+<Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0"),  _
  Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
  Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>  _
 Public Class Operaciones
@@ -213,6 +213,15 @@ Public Class Operaciones
     Public Shared ReadOnly Property EliminarEntreCaracteres_ToString() As String
         Get
             Return ResourceManager.GetString("EliminarEntreCaracteres_ToString", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a From.
+    '''</summary>
+    Public Shared ReadOnly Property Enumerar_Desde() As String
+        Get
+            Return ResourceManager.GetString("Enumerar_Desde", resourceCulture)
         End Get
     End Property
     

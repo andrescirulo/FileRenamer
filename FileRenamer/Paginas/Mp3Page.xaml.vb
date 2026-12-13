@@ -94,7 +94,7 @@ Class Mp3Page
 
         For Each arch In elegidos
             Dim nuevoNombre As String = ArmarNuevoNombre(arch)
-            Dim preview As New RenombrarPreview(arch.Path, arch.Nombre, nuevoNombre)
+            Dim preview As New RenombrarPreview(lbl_carpeta.Content, arch.Path, arch.Nombre, nuevoNombre, False)
             setArchivos.Add(nuevoNombre.ToLower.Trim)
             ListaResultados.Add(preview)
         Next

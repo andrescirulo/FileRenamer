@@ -213,6 +213,9 @@
   <data name="renombrar_error_operaciones" xml:space="preserve">
     <value>Debes agregar al menos una operación</value>
   </data>
+  <data name="renombrar_incluir_directorios" xml:space="preserve">
+    <value>Incluir directorios</value>
+  </data>
   <data name="renombrar_incluir_subcarpetas" xml:space="preserve">
     <value>Incluir subcarpetas</value>
   </data>

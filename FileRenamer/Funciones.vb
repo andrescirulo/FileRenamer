@@ -42,7 +42,11 @@ Module Funciones
     End Function
 
     Public Function ObtenerExtension(archivo As String) As String
-        Return archivo.Substring(archivo.LastIndexOf("."))
+        If (archivo.Contains(".")) Then
+            Return archivo.Substring(archivo.LastIndexOf("."))
+        Else
+            Return ""
+        End If
     End Function
 
     Private Sub CargarConfiguracion()

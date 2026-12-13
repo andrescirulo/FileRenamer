@@ -11,8 +11,8 @@
         <ListView Height="305" HorizontalAlignment="Stretch" Margin="10,40,10,0" Name="lst_vista_previa" VerticalAlignment="Top" SelectionMode="Single">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Nombre Actual" DisplayMemberBinding="{Binding Path=NombreActual}" />
-                    <GridViewColumn Header="Nombre Nuevo" DisplayMemberBinding="{Binding Path=NombreNuevo}" />
+                    <GridViewColumn Header="Nombre Actual" DisplayMemberBinding="{Binding Path=NombreActualPreview}" />
+                    <GridViewColumn Header="Nombre Nuevo" DisplayMemberBinding="{Binding Path=NombreNuevoPreview}" />
                 </GridView>
             </ListView.View>
         </ListView>

@@ -8,7 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>FileRenamer</RootNamespace>
     <AssemblyName>AC FileRenamer</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <MyType>Custom</MyType>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <TargetFrameworkProfile />
@@ -23,6 +23,7 @@
     <OutputPath>bin\Debug\</OutputPath>
     <DocumentationFile>AC FileRenamer.xml</DocumentationFile>
     <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -35,6 +36,7 @@
     <OutputPath>bin\Release\</OutputPath>
     <DocumentationFile>AC FileRenamer.xml</DocumentationFile>
     <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42314</NoWarn>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup>
     <OptionExplicit>On</OptionExplicit>
@@ -101,6 +103,9 @@
       <DependentUpon>FoldersTreeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controles\FoldersTreeViewListener.vb" />
+    <Compile Include="Controles\OperacionesContainer.xaml.vb">
+      <DependentUpon>OperacionesContainer.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Controles\TagDefaultItem.xaml.vb">
       <DependentUpon>TagDefaultItem.xaml</DependentUpon>
     </Compile>
@@ -110,7 +115,9 @@
     <Compile Include="Domain\Archivo.vb" />
     <Compile Include="Domain\CarpetaEspecial.vb" />
     <Compile Include="Domain\Configuracion.vb" />
+    <Compile Include="Domain\Enums\DestinoOperacionEnum.vb" />
     <Compile Include="Domain\Mp3File.vb" />
+    <Compile Include="Domain\OperacionesContainerListener.vb" />
     <Compile Include="Domain\RenombrarPreview.vb" />
     <Compile Include="Domain\EstadoMenuContextual.vb" />
     <Compile Include="Domain\FolderCheckElem.vb" />
@@ -175,6 +182,8 @@
     <Compile Include="Operaciones\AgregarAlPrincipio.vb" />
     <Compile Include="Operaciones\AgregarPadding.vb" />
     <Compile Include="Operaciones\EliminarEntreCaracteres.vb" />
+    <Compile Include="Operaciones\EnumerarInicio.vb" />
+    <Compile Include="Operaciones\Enumerar.vb" />
     <Compile Include="Operaciones\Operacion.vb" />
     <Compile Include="Operaciones\Reemplazo.vb" />
     <Compile Include="Operaciones\ReemplazoEnNombre.vb" />
@@ -216,6 +225,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Controles\FoldersTreeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Controles\OperacionesContainer.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

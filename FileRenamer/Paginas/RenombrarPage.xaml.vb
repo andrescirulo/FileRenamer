@@ -1,27 +1,8 @@
 ﻿Imports System.IO
+Imports FileRenamer
 
 Class RenombrarPage
-    Implements FoldersTreeViewListener
-
-    Dim OPERACIONES As List(Of Operacion)
-
-    Private Function GetOperaciones() As List(Of Operacion)
-        If OPERACIONES Is Nothing Then
-            OPERACIONES = New List(Of Operacion)
-            OPERACIONES.Add(New ReemplazoEnNombre)
-            OPERACIONES.Add(New Reemplazo)
-            OPERACIONES.Add(New AgregarAlFinalDelNombre)
-            OPERACIONES.Add(New AgregarAlFinalDeTodo)
-            OPERACIONES.Add(New AgregarAlPrincipio)
-            OPERACIONES.Add(New EliminarEntreCaracteres)
-            OPERACIONES.Add(New SoloEntreCaracteres)
-            OPERACIONES.Add(New AgregarPadding)
-            OPERACIONES.Add(New TodoAMayusculas)
-            OPERACIONES.Add(New TodoAMinusculas)
-            OPERACIONES.Add(New MayusculasYMinusculas)
-        End If
-        Return OPERACIONES
-    End Function
+    Implements FoldersTreeViewListener, OperacionesContainerListener
 
     Dim dummyNode As Object = Nothing
 
@@ -35,38 +16,39 @@ Class RenombrarPage
             carpetaInicial = Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
         End If
 
-        cmb_operacion.Items.Clear()
-        For Each oper In GetOperaciones()
-            cmb_operacion.Items.Add(oper)
-        Next
-        cmb_operacion.SelectedIndex = 0
 
         lbl_carpeta.Content = FileRenamer.Language.renombrar_sin_seleccionar
         chk_subcarpetas.IsChecked = False
         lst_files.Items.Clear()
-        lst_reemplazos.Items.Clear()
-        txt_dest_reemp.Text = ""
-        txt_src_reemp.Text = ""
-
 
         tree_carpetas.AddListener(Me)
         tree_carpetas.NavegarA(carpetaInicial)
+
+        opsArchivosCont.SetListener(Me)
+        opsDirectoriosCont.SetListener(Me)
+        opsArchsDirectoriosCont.SetListener(Me)
 
     End Sub
 
     Public Sub OnSelectedItemChanged(FilePath As String) Implements FoldersTreeViewListener.OnSelectedItemChanged
         Try
+            If FilePath Is Nothing Then
+                Return
+            End If
             lbl_carpeta.Content = FilePath
             If Not (lbl_carpeta.Content.EndsWith("\")) Then
                 lbl_carpeta.Content = lbl_carpeta.Content & "\"
             End If
 
             lst_files.Items.Clear()
-            Dim archs As List(Of String)
+            Dim archs As New List(Of String)
+            If (chk_directorios.IsChecked) Then
+                archs.AddRange(My.Computer.FileSystem.GetDirectories(lbl_carpeta.Content))
+            End If
             If (chk_subcarpetas.IsChecked) Then
-                archs = ObtenerArchivos(lbl_carpeta.Content, SearchOption.AllDirectories, "*")
+                archs.AddRange(ObtenerArchivos(lbl_carpeta.Content, SearchOption.AllDirectories, "*"))
             Else
-                archs = ObtenerArchivos(lbl_carpeta.Content, SearchOption.TopDirectoryOnly, "*")
+                archs.AddRange(ObtenerArchivos(lbl_carpeta.Content, SearchOption.TopDirectoryOnly, "*"))
             End If
 
             For Each arch In archs
@@ -80,19 +62,20 @@ Class RenombrarPage
         End Try
     End Sub
 
-    Private Sub chk_subcarpetas_Checked(sender As Object, e As RoutedEventArgs) Handles chk_subcarpetas.Checked, chk_subcarpetas.Unchecked
+    Private Sub chk_directorios_Checked(sender As Object, e As RoutedEventArgs) Handles chk_directorios.Checked, chk_directorios.Unchecked
+        If (chk_directorios.IsChecked) Then
+            opsDirectoriosCont.Visibility = Visibility.Visible
+            opsArchsDirectoriosCont.Visibility = Visibility.Visible
+        Else
+            opsDirectoriosCont.Visibility = Visibility.Collapsed
+            opsArchsDirectoriosCont.Visibility = Visibility.Collapsed
+        End If
+
         OnSelectedItemChanged(lbl_carpeta.Content)
     End Sub
 
-    Private Sub btn_agregar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_agregar.InnerButtonClick
-
-        Dim op As Operacion = cmb_operacion.SelectedItem.GetNewInstance()
-        op.Armar(Me)
-
-        lst_reemplazos.Items.Add(op)
-
-        txt_src_reemp.Text = ""
-        txt_dest_reemp.Text = ""
+    Private Sub chk_subcarpetas_Checked(sender As Object, e As RoutedEventArgs) Handles chk_subcarpetas.Checked, chk_subcarpetas.Unchecked
+        OnSelectedItemChanged(lbl_carpeta.Content)
     End Sub
 
     Private Sub btn_renombrar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_renombrar.InnerButtonClick
@@ -109,34 +92,77 @@ Class RenombrarPage
             MsgBox(FileRenamer.Language.renombrar_error_archivos)
             Return
         End If
-        If (lst_reemplazos.Items.Count = 0) Then
+
+        Dim opsArchivos As List(Of Operacion) = opsArchivosCont.ObtenerOperaciones()
+        Dim opsDirectorios As List(Of Operacion) = opsDirectoriosCont.ObtenerOperaciones()
+        Dim opsArchsDirectorios As List(Of Operacion) = opsArchsDirectoriosCont.ObtenerOperaciones()
+
+        If ((opsArchivos.Count + opsDirectorios.Count + opsArchsDirectorios.Count) = 0) Then
             MsgBox(FileRenamer.Language.renombrar_error_operaciones)
             Return
         End If
 
+        Dim mainDir As String = lbl_carpeta.Content
         Dim op As Operacion
         Dim formRes As New ResultadoWindow
 
         formRes.lst_vista_previa.Items.Clear()
 
+        Dim listaResArchivos As New List(Of RenombrarPreview)
+        Dim listaResDirectorios As New List(Of RenombrarPreview)
+        Dim listaResSubArchivos As New List(Of RenombrarPreview)
         For Each arch In elegidos
-            Dim res As String = NombreCorto(arch)
+            'Dividir la lista si son archivos o directorios
+            Dim pathCompleto As String = mainDir & arch
+            Dim preview As New RenombrarPreview(mainDir, arch, NombreCorto(arch), NombreCorto(arch), False)
 
-            For Each op In lst_reemplazos.Items
-                res = op.Operar(res)
-            Next
-            Dim preview As New RenombrarPreview(arch, NombreCorto(arch), res)
-            formRes.lst_vista_previa.Items.Add(preview)
+            If My.Computer.FileSystem.DirectoryExists(pathCompleto) Then
+                listaResDirectorios.Add(preview)
+                preview.EsDirectorio = True
+            ElseIf My.Computer.FileSystem.FileExists(pathCompleto) Then
+                listaResArchivos.Add(preview)
+            End If
         Next
 
-        If (formRes.ShowDialog()) Then
-            For Each arch In elegidos
-                Dim nombreInicial = NombreCorto(arch)
-                Dim res As String = NombreCorto(arch)
+        For Each op In opsArchivos
+            listaResArchivos = op.Operar(listaResArchivos)
+        Next
+        For Each op In opsDirectorios
+            listaResDirectorios = op.Operar(listaResDirectorios)
+        Next
 
-                For Each op In lst_reemplazos.Items
-                    res = op.Operar(res)
+        For Each preview In listaResDirectorios
+            formRes.lst_vista_previa.Items.Add(preview)
+        Next
+        For Each preview In listaResArchivos
+            formRes.lst_vista_previa.Items.Add(preview)
+        Next
+        If (opsArchsDirectorios.Count > 0) Then
+            For Each dire In listaResDirectorios
+                Dim subLista As New List(Of String)
+                Dim subListaPreview As New List(Of RenombrarPreview)
+                subLista.AddRange(My.Computer.FileSystem.GetFiles(dire.PathPrincipal & dire.PathCompleto))
+                For Each subArch In subLista
+                    Dim subPreview As New RenombrarPreview(dire.PathPrincipal & dire.PathCompleto, NombreCorto(subArch), NombreCorto(subArch), NombreCorto(subArch), False)
+                    subPreview.Parent = dire
+                    subListaPreview.Add(subPreview)
                 Next
+                For Each op In opsArchsDirectorios
+                    subListaPreview = op.Operar(subListaPreview)
+                Next
+                listaResSubArchivos.AddRange(subListaPreview)
+            Next
+            For Each preview In listaResSubArchivos
+                formRes.lst_vista_previa.Items.Add(preview)
+            Next
+        End If
+
+
+        If (formRes.ShowDialog()) Then
+            For Each preview In listaResArchivos
+                Dim arch As String = preview.PathCompleto
+                Dim nombreInicial = preview.NombreActual
+                Dim res As String = preview.NombreNuevo
 
                 Dim archInicial As String = lbl_carpeta.Content & arch
                 Dim archFinal As String = GetDirectorio(archInicial) & res
@@ -151,51 +177,73 @@ Class RenombrarPage
                     End If
                 End If
             Next
+            For Each preview In listaResDirectorios
+                Dim arch As String = preview.PathCompleto
+                Dim nombreInicial = preview.NombreActual
+                Dim res As String = preview.NombreNuevo
 
+                Dim dirInicial As String = lbl_carpeta.Content & arch
+                Dim dirFinal As String = GetDirectorio(dirInicial) & res
+                If (dirInicial <> dirFinal) Then
+                    If (dirInicial.ToLower = dirFinal.ToLower) Then
+                        Dim tmp = res & "_tmp"
+                        Dim archTmp As String = GetDirectorio(dirInicial) & tmp
+                        My.Computer.FileSystem.RenameDirectory(dirInicial, tmp)
+                        My.Computer.FileSystem.RenameDirectory(archTmp, res)
+                    Else
+                        My.Computer.FileSystem.RenameDirectory(dirInicial, res)
+                    End If
+                End If
+            Next
+            If (opsArchsDirectorios.Count > 0) Then
+                For Each preview In listaResSubArchivos
+                    Dim arch As String = preview.PathCompleto
+                    Dim nombreInicial = preview.NombreActual
+                    Dim res As String = preview.NombreNuevo
+
+                    If Not preview.Parent Is Nothing Then
+                        arch = preview.Parent.NombreNuevo & "\" & arch
+                    End If
+
+                    Dim dirInicial As String = lbl_carpeta.Content & arch
+                    Dim dirFinal As String = GetDirectorio(dirInicial) & res
+                    If (dirInicial <> dirFinal) Then
+                        If (dirInicial.ToLower = dirFinal.ToLower) Then
+                            Dim tmp = res & "_tmp"
+                            Dim archTmp As String = GetDirectorio(dirInicial) & tmp
+                            My.Computer.FileSystem.RenameFile(dirInicial, tmp)
+                            My.Computer.FileSystem.RenameFile(archTmp, res)
+                        Else
+                            My.Computer.FileSystem.RenameFile(dirInicial, res)
+                        End If
+                    End If
+                Next
+            End If
             lbl_carpeta.Content = FileRenamer.Language.renombrar_sin_seleccionar
-            lst_files.Items.Clear()
-            lst_reemplazos.Items.Clear()
-            MsgBox(FileRenamer.Language.renombrar_correcto)
-        End If
+                lst_files.Items.Clear()
+                opsArchivosCont.LimpiarOperaciones()
+                opsDirectoriosCont.LimpiarOperaciones()
+                opsArchsDirectoriosCont.LimpiarOperaciones()
+                MsgBox(FileRenamer.Language.renombrar_correcto)
+            End If
 
     End Sub
-
-    Private Sub cmb_operacion_SelectionChanged(ByVal sender As System.Object, ByVal e As System.Windows.Controls.SelectionChangedEventArgs) Handles cmb_operacion.SelectionChanged
-        If (cmb_operacion.SelectedIndex >= 0) Then
-            cmb_operacion.SelectedItem.AcomodarFormulario(Me)
-            lblDescripcion.Text = cmb_operacion.SelectedItem.GetDescripcion()
-        End If
-    End Sub
-
-    Private Sub btn_quitar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_quitar.InnerButtonClick
-        If (lst_reemplazos.SelectedIndex >= 0) Then
-            lst_reemplazos.Items.Remove(lst_reemplazos.SelectedItem)
-        End If
-    End Sub
-
-    Private Sub btn_subir_Click(sender As Object, e As RoutedEventArgs) Handles btn_subir.InnerButtonClick
-        If (lst_reemplazos.SelectedIndex >= 1) Then
-            Dim idx = lst_reemplazos.SelectedIndex
-            Dim tmp = lst_reemplazos.Items(idx - 1)
-            lst_reemplazos.Items.RemoveAt(idx - 1)
-            lst_reemplazos.Items.Insert(idx, tmp)
-            lst_reemplazos.SelectedIndex = idx - 1
-        End If
-    End Sub
-
-    Private Sub btn_bajar_Click(sender As Object, e As RoutedEventArgs) Handles btn_bajar.InnerButtonClick
-        If (lst_reemplazos.SelectedIndex >= 0 And lst_reemplazos.SelectedIndex < (lst_reemplazos.Items.Count - 1)) Then
-            Dim idx = lst_reemplazos.SelectedIndex
-            Dim tmp = lst_reemplazos.Items(idx)
-            lst_reemplazos.Items.RemoveAt(idx)
-            lst_reemplazos.Items.Insert(idx + 1, tmp)
-            lst_reemplazos.SelectedIndex = idx + 1
-        End If
-    End Sub
-
 
     Private Function quitarExtension(arch As String) As String
         Return arch.Substring(0, arch.LastIndexOf("."))
     End Function
 
+    Public Sub OnOperacionAgregada(op As Operacion, count As Integer, container As OperacionesContainer) Implements OperacionesContainerListener.OnOperacionAgregada
+        RefrescarTabTitles()
+    End Sub
+
+    Public Sub OnOperacionQuitada(op As Object, count As Integer, container As OperacionesContainer) Implements OperacionesContainerListener.OnOperacionQuitada
+        RefrescarTabTitles()
+    End Sub
+
+    Private Sub RefrescarTabTitles()
+        tabOpsArchivosCont.Header = "Archivos (" & opsArchivosCont.ObtenerOperaciones.Count & ")"
+        tabOpsDirectoriosCont.Header = "Directorios (" & opsDirectoriosCont.ObtenerOperaciones.Count & ")"
+        tabOpsArchsDirectoriosCont.Header = "Archivos de Directorios (" & opsArchsDirectoriosCont.ObtenerOperaciones.Count & ")"
+    End Sub
 End Class

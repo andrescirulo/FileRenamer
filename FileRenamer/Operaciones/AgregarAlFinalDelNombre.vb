@@ -10,11 +10,11 @@
         txt = txt.Replace("{1}", texto)
         Return txt
     End Function
-    Public Overrides Sub Armar(ByRef form As RenombrarPage)
+    Public Overrides Sub Armar(ByRef form As OperacionesContainer)
         texto = form.txt_src_reemp.Text
     End Sub
 
-    Public Overrides Function Operar(ByVal path As String) As String
+    Private Function OperarSimple(ByVal path As String) As String
         Dim index As Integer = path.LastIndexOf(".")
         If index > 0 Then
             Dim nombre As String = path.Substring(0, index)
@@ -25,7 +25,7 @@
         End If
     End Function
 
-    Public Overrides Sub AcomodarFormulario(ByRef form As RenombrarPage)
+    Public Overrides Sub AcomodarFormulario(ByRef form As OperacionesContainer)
         form.lbl_op1.Visibility = Visibility.Visible
         form.lbl_op2.Visibility = Visibility.Hidden
         form.lbl_op1.Content = Language.renombrar_agregar
@@ -40,5 +40,12 @@
 
     Public Overrides Function GetNewInstance() As Operacion
         Return New AgregarAlFinalDelNombre
+    End Function
+
+    Public Overrides Function Operar(ByRef elems As List(Of RenombrarPreview)) As List(Of RenombrarPreview)
+        For Each elem In elems
+            elem.NombreNuevo = OperarSimple(elem.NombreNuevo)
+        Next
+        Return elems
     End Function
 End Class

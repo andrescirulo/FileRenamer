@@ -21,7 +21,7 @@ Imports System
 '''<summary>
 '''  Clase de recurso fuertemente tipado, para buscar cadenas traducidas, etc.
 '''</summary>
-<Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0"),  _
+<Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0"),  _
  Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
  Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute()>  _
 Public Class Language
@@ -348,6 +348,15 @@ Public Class Language
     Public Shared ReadOnly Property renombrar_error_operaciones() As String
         Get
             Return ResourceManager.GetString("renombrar_error_operaciones", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a Include Folders.
+    '''</summary>
+    Public Shared ReadOnly Property renombrar_incluir_directorios() As String
+        Get
+            Return ResourceManager.GetString("renombrar_incluir_directorios", resourceCulture)
         End Get
     End Property
     

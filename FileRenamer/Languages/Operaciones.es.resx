@@ -228,4 +228,7 @@
   <data name="TodoAMinusculas_Descripcion" xml:space="preserve">
     <value>Convierte todo el nombre del archivo a minúsculas</value>
   </data>
+  <data name="Enumerar_Desde" xml:space="preserve">
+    <value>Desde</value>
+  </data>
 </root>
