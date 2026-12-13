@@ -1,7 +1,7 @@
 ﻿Imports System.Globalization
 Imports System.IO
 Imports System.Net
-Imports Newtonsoft.Json
+Imports System.Text.Json
 
 Module ActualizacionesManager
 
@@ -14,11 +14,7 @@ Module ActualizacionesManager
             Dim reader As New StreamReader(response.GetResponseStream)
             Dim resultado As String = reader.ReadToEnd
 
-            Dim serializer As New JsonSerializer
-            Dim sr As New StringReader(resultado)
-            Dim JsonReader As New JsonTextReader(sr)
-            Dim version As VersionResponse = serializer.Deserialize(JsonReader, GetType(VersionResponse))
-            sr.Close()
+            Dim version As VersionResponse = JsonSerializer.Deserialize(Of VersionResponse)(resultado, JSON_OPTIONS)
             If (version.Resultado = "OK") Then
                 Dim versiones As New List(Of String)
                 versiones.Add(version.Version)

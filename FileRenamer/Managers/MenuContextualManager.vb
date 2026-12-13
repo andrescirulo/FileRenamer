@@ -17,8 +17,7 @@ Public Class MenuContextualManager
         classesRoot.DeleteSubKeyTree(MainKeyName, False)
 
         If (AgregarMenuContextual) Then
-            Dim path As String = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().CodeBase)
-            path = New Uri(path).LocalPath
+            Dim path As String = AppContext.BaseDirectory
             If Not (path.EndsWith("\")) Then
                 path = path & "\"
             End If

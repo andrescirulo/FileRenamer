@@ -1,10 +1,17 @@
 ﻿Imports System.IO
 Imports System.Net
 Imports CodeProject
-Imports Newtonsoft.Json
+Imports System.Text.Json
 Imports Syroot.Windows.IO
 
 Module Funciones
+
+    ' Opciones compatibles con el comportamiento anterior de Newtonsoft.Json:
+    ' las clases de dominio usan campos públicos y los nombres no distinguen mayúsculas.
+    Friend ReadOnly JSON_OPTIONS As New JsonSerializerOptions With {
+        .IncludeFields = True,
+        .PropertyNameCaseInsensitive = True
+    }
 
     Public CONFIG_DIR As String = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) & "\FileRenamer\"
     Private CONFIG_FILE As String = CONFIG_DIR & "config.json"
@@ -61,20 +68,12 @@ Module Funciones
             GuardarConfiguracion()
         End If
 
-        Dim serializer As New JsonSerializer
-        Dim sr As New StreamReader(CONFIG_FILE)
-        Dim reader As New JsonTextReader(sr)
-        CONFIG = serializer.Deserialize(reader, GetType(Configuracion))
-        sr.Close()
+        CONFIG = JsonSerializer.Deserialize(Of Configuracion)(File.ReadAllText(CONFIG_FILE), JSON_OPTIONS)
     End Sub
 
     Public Sub GuardarConfiguracion()
         Try
-            Dim serializer As New JsonSerializer()
-            Dim sw As New StreamWriter(CONFIG_FILE)
-            Dim writer As New JsonTextWriter(sw)
-            serializer.Serialize(writer, CONFIG)
-            sw.Close()
+            File.WriteAllText(CONFIG_FILE, JsonSerializer.Serialize(CONFIG, JSON_OPTIONS))
         Catch ex As Exception
             MsgBox("No se pudo guardar la configuración. " & vbCrLf & "Compruebe que posee permisos suficientes o ejecute la aplicación como Administrador")
         End Try

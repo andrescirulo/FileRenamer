@@ -2,7 +2,7 @@
 Imports System.Net
 Imports System.Text
 Imports System.Threading
-Imports Newtonsoft.Json
+Imports System.Text.Json
 
 Public Class WebStatsManager
 
@@ -38,12 +38,7 @@ Public Class WebStatsManager
     Private Shared Sub EnviarStatThread()
         Dim json As String = ""
         Try
-            Dim serializer As New JsonSerializer()
-            Dim sw As New StringWriter()
-            Dim writer As New JsonTextWriter(sw)
-            serializer.Serialize(writer, stat)
-            json = sw.ToString()
-            sw.Close()
+            json = JsonSerializer.Serialize(stat, JSON_OPTIONS)
 
 
             Dim byteArray() As Byte = Encoding.UTF8.GetBytes("data=" & json)
