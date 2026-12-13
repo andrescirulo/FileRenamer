@@ -1,5 +1,5 @@
 ﻿Imports System.IO
-Imports System.Net
+Imports System.Net.Http
 Imports System.Text
 Imports System.Threading
 Imports System.Text.Json
@@ -40,24 +40,11 @@ Public Class WebStatsManager
         Try
             json = JsonSerializer.Serialize(stat, JSON_OPTIONS)
 
-
-            Dim byteArray() As Byte = Encoding.UTF8.GetBytes("data=" & json)
-            Dim request As HttpWebRequest = WebRequest.Create(STATS_URL)
-            request.Method = "POST"
-            request.ContentType = "application/x-www-form-urlencoded"
-            request.ContentLength = byteArray.Length
-            Dim dataStream As Stream = request.GetRequestStream()
-            dataStream.Write(byteArray, 0, byteArray.Length)
-            dataStream.Close()
-            Dim response As WebResponse = request.GetResponse()
-
-            Dim data As Stream = response.GetResponseStream
-            Dim reader As New StreamReader(data)
-
-            Dim responseFromServer As String = reader.ReadToEnd()
-            reader.Close()
-            data.Close()
-            response.Close()
+            ' FormUrlEncodedContent codifica el valor correctamente (antes se enviaba sin codificar)
+            Dim contenido As New FormUrlEncodedContent({New KeyValuePair(Of String, String)("data", json)})
+            Using request As New HttpRequestMessage(HttpMethod.Post, STATS_URL) With {.Content = contenido},
+                  response As HttpResponseMessage = HTTP.Send(request)
+            End Using
         Catch ex As Exception
         End Try
     End Sub

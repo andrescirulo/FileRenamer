@@ -1,6 +1,6 @@
 ﻿Imports System.Globalization
 Imports System.IO
-Imports System.Net
+Imports System.Net.Http
 Imports System.Text.Json
 
 Module ActualizacionesManager
@@ -8,11 +8,7 @@ Module ActualizacionesManager
 
     Public Function ComprobarActualizaciones() As String
         Try
-            Dim wrGETURL As HttpWebRequest = WebRequest.Create(VERSION_URL)
-
-            Dim response As WebResponse = wrGETURL.GetResponse
-            Dim reader As New StreamReader(response.GetResponseStream)
-            Dim resultado As String = reader.ReadToEnd
+            Dim resultado As String = GetRawByUrl(VERSION_URL)
 
             Dim version As VersionResponse = JsonSerializer.Deserialize(Of VersionResponse)(resultado, JSON_OPTIONS)
             If (version.Resultado = "OK") Then
@@ -20,7 +16,7 @@ Module ActualizacionesManager
                 versiones.Add(version.Version)
                 Return HayVersionMasNueva(versiones)
             Else
-                Return False
+                Return Nothing
             End If
         Catch ex As Exception
             Return Nothing
@@ -75,35 +71,26 @@ Module ActualizacionesManager
         Dim URL As String = INSTALADORES_URL & fileName
 
         Dim pathDest As String = CONFIG_DIR & "\" & fileName
-        Dim wrGETURL As HttpWebRequest = WebRequest.Create(URL)
-        wrGETURL.UserAgent = "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36"
+        Dim request As New HttpRequestMessage(HttpMethod.Get, URL)
+        request.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.36")
         AcercaDePage.NotificarProgreso(-1, -1)
-        Dim response As WebResponse = wrGETURL.GetResponse
 
-        Dim Buffer(4096) As Byte, BlockSize As Integer
-        Dim SourceStream As Stream = response.GetResponseStream
-        Dim tamTotal As Long = response.ContentLength
+        ' ResponseHeadersRead: no carga todo el archivo en memoria antes de empezar a leerlo
+        Using response As HttpResponseMessage = HTTP.Send(request, HttpCompletionOption.ResponseHeadersRead)
+            response.EnsureSuccessStatusCode()
+            Dim tamTotal As Long = If(response.Content.Headers.ContentLength, -1L)
 
-        'Memory stream to store data  
-        Dim TempStream As New MemoryStream
-        Do
-            BlockSize = SourceStream.Read(Buffer, 0, 4096)
-            If BlockSize > 0 Then TempStream.Write(Buffer, 0, BlockSize)
-            AcercaDePage.NotificarProgreso(TempStream.Length, tamTotal)
-        Loop While BlockSize > 0
-        SourceStream.Close()
-        AcercaDePage.NotificarProgreso(tamTotal, tamTotal)
-
-        'return the document binary data  
-        Dim MsiBytes As Byte() = TempStream.ToArray()
-
-
-        Dim MsiFile As FileStream = File.Create(pathDest)
-        MsiFile.Write(MsiBytes, 0, MsiBytes.Length)
-        MsiFile.Flush()
-        MsiFile.Close()
-        TempStream.Close()
-        TempStream.Dispose()
+            Using SourceStream As Stream = response.Content.ReadAsStream(),
+                  MsiFile As FileStream = File.Create(pathDest)
+                Dim Buffer(4095) As Byte, BlockSize As Integer
+                Do
+                    BlockSize = SourceStream.Read(Buffer, 0, Buffer.Length)
+                    If BlockSize > 0 Then MsiFile.Write(Buffer, 0, BlockSize)
+                    AcercaDePage.NotificarProgreso(MsiFile.Length, tamTotal)
+                Loop While BlockSize > 0
+            End Using
+            AcercaDePage.NotificarProgreso(tamTotal, tamTotal)
+        End Using
 
         Dim p As New Process
         p.StartInfo = New ProcessStartInfo

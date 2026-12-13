@@ -1,5 +1,5 @@
 ﻿Imports System.IO
-Imports System.Net
+Imports System.Net.Http
 Imports CodeProject
 Imports System.Text.Json
 Imports Syroot.Windows.IO
@@ -123,13 +123,12 @@ Module Funciones
     End Function
 
     Public Function GetRawByUrl(url As String) As String
-        Dim wrGETURL As WebRequest = WebRequest.Create(url)
-        Dim response As WebResponse = wrGETURL.GetResponse
-        Dim reader As New StreamReader(response.GetResponseStream)
-        Dim resultado As String = reader.ReadToEnd
-        reader.Close()
-
-        Return resultado
+        Using response As HttpResponseMessage = HTTP.Send(New HttpRequestMessage(HttpMethod.Get, url))
+            response.EnsureSuccessStatusCode()
+            Using reader As New StreamReader(response.Content.ReadAsStream())
+                Return reader.ReadToEnd()
+            End Using
+        End Using
     End Function
 
 
