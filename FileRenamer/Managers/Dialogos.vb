@@ -17,15 +17,16 @@ Module Dialogos
 
     ''' <summary>Muestra la vista previa del renombrado. Devuelve True si el usuario confirma.</summary>
     Public Async Function MostrarVistaPrevia(elementos As IEnumerable(Of RenombrarPreview)) As Task(Of Boolean)
+        ' Los botones van dentro del control (Cancelar a la izquierda, Renombrar a la derecha),
+        ' así que se oculta el pie del diálogo
+        Dim vista As New VistaPreviaControl(elementos)
         Dim dialogo As New ContentDialog(MainWindow.DialogHost) With {
             .Title = Language.resultado_vista_previa,
-            .Content = New VistaPreviaControl(elementos),
-            .PrimaryButtonText = Language.resultado_renombrar,
-            .PrimaryButtonAppearance = ControlAppearance.Primary,
-            .CloseButtonText = Language.btn_cancelar,
-            .DefaultButton = ContentDialogButton.Primary,
+            .Content = vista,
+            .IsFooterVisible = False,
             .DialogMaxWidth = 900
         }
+        vista.Dialogo = dialogo
         Dim resultado As ContentDialogResult = Await dialogo.ShowAsync()
         Return resultado = ContentDialogResult.Primary
     End Function

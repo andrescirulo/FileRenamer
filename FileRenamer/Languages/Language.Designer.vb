@@ -469,6 +469,24 @@ Public Class Language
     End Property
     
     '''<summary>
+    '''  Busca una cadena traducida similar a {0} of {1} items change.
+    '''</summary>
+    Public Shared ReadOnly Property resultado_contador() As String
+        Get
+            Return ResourceManager.GetString("resultado_contador", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a Show only items that change.
+    '''</summary>
+    Public Shared ReadOnly Property resultado_solo_afectados() As String
+        Get
+            Return ResourceManager.GetString("resultado_solo_afectados", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
     '''  Busca una cadena traducida similar a Result preview.
     '''</summary>
     Public Shared ReadOnly Property resultado_vista_previa() As String

@@ -3,17 +3,46 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:FileRenamer"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
              mc:Ignorable="d"
              d:DesignHeight="400" d:DesignWidth="700"
-             Width="760" Height="400">
-    <ui:ListView x:Name="lst_vista_previa" SelectionMode="Single"
-                 BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
-        <ui:ListView.View>
-            <ui:GridView>
-                <ui:GridViewColumn Header="Nombre Actual" Width="360" DisplayMemberBinding="{Binding Path=NombreActualPreview}" />
-                <ui:GridViewColumn Header="Nombre Nuevo" Width="360" DisplayMemberBinding="{Binding Path=NombreNuevoPreview}" />
-            </ui:GridView>
-        </ui:ListView.View>
-    </ui:ListView>
+             Width="760" Height="456">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock x:Name="txtContador" DockPanel.Dock="Right" VerticalAlignment="Center"
+                       Style="{StaticResource TextoSecundario}" TextWrapping="NoWrap" />
+            <ui:ToggleSwitch x:Name="swSoloAfectados" IsChecked="True"
+                             Content="{x:Static local:Language.resultado_solo_afectados}" />
+        </DockPanel>
+
+        <ui:ListView x:Name="lst_vista_previa" Grid.Row="1" SelectionMode="Single"
+                     BorderThickness="1" BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}">
+            <ui:ListView.View>
+                <ui:GridView>
+                    <ui:GridViewColumn Header="Nombre Actual" Width="360" DisplayMemberBinding="{Binding Path=NombreActualPreview}" />
+                    <ui:GridViewColumn Header="Nombre Nuevo" Width="360" DisplayMemberBinding="{Binding Path=NombreNuevoPreview}" />
+                </ui:GridView>
+            </ui:ListView.View>
+        </ui:ListView>
+
+        <!-- Botones propios: el pie de ContentDialog tiene un orden fijo y el de la derecha es siempre el de Escape -->
+        <Grid Grid.Row="2" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ui:Button x:Name="btnCancelar" Grid.Column="0" HorizontalAlignment="Stretch" IsCancel="True"
+                       Content="{x:Static local:Language.btn_cancelar}" />
+            <ui:Button x:Name="btnRenombrar" Grid.Column="2" HorizontalAlignment="Stretch" IsDefault="True"
+                       Appearance="Primary" Content="{x:Static local:Language.resultado_renombrar}" />
+        </Grid>
+    </Grid>
 </UserControl>

@@ -252,6 +252,12 @@
   <data name="resultado_titulo" xml:space="preserve">
     <value>AC FileRenamer - Preview</value>
   </data>
+  <data name="resultado_contador" xml:space="preserve">
+    <value>{0} of {1} items change</value>
+  </data>
+  <data name="resultado_solo_afectados" xml:space="preserve">
+    <value>Show only items that change</value>
+  </data>
   <data name="resultado_vista_previa" xml:space="preserve">
     <value>Result preview</value>
   </data>
