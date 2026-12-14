@@ -2,24 +2,24 @@
 Imports System.Windows.Threading
 
 Class InicioPage
-    Private Sub btnRenombrar_Click(sender As Object, e As RoutedEventArgs) Handles btnRenombrar.InnerButtonClick
-        PaginasManager.IrA(PaginasManager.PAGINA_RENOMBRAR)
+    Private Sub btnRenombrar_Click(sender As Object, e As RoutedEventArgs) Handles btnRenombrar.Click
+        MainWindow.NavegarA(GetType(RenombrarPage))
     End Sub
 
-    Private Sub btnSubtitulos_Click(sender As Object, e As RoutedEventArgs) Handles btnSubtitulos.InnerButtonClick
-        PaginasManager.IrA(PaginasManager.PAGINA_SUBTITULOS)
+    Private Sub btnSubtitulos_Click(sender As Object, e As RoutedEventArgs) Handles btnSubtitulos.Click
+        MainWindow.NavegarA(GetType(SubtitulosPage))
     End Sub
 
-    Private Sub btnMp3_Click(sender As Object, e As RoutedEventArgs) Handles btnMp3.InnerButtonClick
-        PaginasManager.IrA(PaginasManager.PAGINA_MP3)
+    Private Sub btnMp3_Click(sender As Object, e As RoutedEventArgs) Handles btnMp3.Click
+        MainWindow.NavegarA(GetType(Mp3Page))
     End Sub
 
-    Private Sub btnConfiguracion_Click(sender As Object, e As RoutedEventArgs) Handles btnConfiguracion.InnerButtonClick
-        PaginasManager.IrA(PaginasManager.PAGINA_CONFIGURACION)
+    Private Sub btnConfiguracion_Click(sender As Object, e As RoutedEventArgs) Handles btnConfiguracion.Click
+        MainWindow.NavegarA(GetType(ConfiguracionPage))
     End Sub
 
-    Private Sub btnAcercaDe_Click(sender As Object, e As RoutedEventArgs) Handles btnAcercaDe.InnerButtonClick
-        PaginasManager.IrA(PaginasManager.PAGINA_ACERCA_DE)
+    Private Sub btnAcercaDe_Click(sender As Object, e As RoutedEventArgs) Handles btnAcercaDe.Click
+        MainWindow.NavegarA(GetType(AcercaDePage))
     End Sub
 
     Private Sub InicioPage_Initialized(sender As Object, e As EventArgs) Handles Me.Initialized
@@ -27,12 +27,9 @@ Class InicioPage
     End Sub
 
     Private Sub ComprobarIdioma()
-        txtLanguage.Visibility = Visibility.Collapsed
         Dim culture As CultureInfo = CultureInfo.CurrentUICulture
         Dim idioma = culture.TwoLetterISOLanguageName.ToLower
-        If idioma <> "es" And idioma <> "en" Then
-            txtLanguage.Visibility = Visibility.Visible
-        End If
+        infoIdioma.IsOpen = (idioma <> "es" And idioma <> "en")
     End Sub
 
     Dim timerClipboard As DispatcherTimer
@@ -43,12 +40,12 @@ Class InicioPage
         timerClipboard.Start()
     End Sub
 
-    Private Sub CopiarMail()
+    Private Async Sub CopiarMail()
         Try
             Clipboard.Clear()
             Clipboard.SetText("andres.cirulo@gmail.com")
             timerClipboard.Stop()
-            MsgBox("E-mail Address copied to the clipboard")
+            Await Dialogos.MostrarMensaje("E-mail Address copied to the clipboard")
         Catch ex As Exception
         End Try
     End Sub

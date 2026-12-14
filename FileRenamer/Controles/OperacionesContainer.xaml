@@ -1,49 +1,78 @@
 ﻿<UserControl x:Class="OperacionesContainer"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:FileRenamer"
-             mc:Ignorable="d" 
-             xmlns:fa="clr-namespace:FontAwesome.Net;assembly=FontAwesome.Net"
-             d:DesignHeight="300" d:DesignWidth="550">
-    <Grid>
-        <GroupBox Margin="0,0,0,0" Height="125" VerticalAlignment="Top" Header="{x:Static local:Language.renombrar_operaciones}" >
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="700">
+    <Grid Margin="0,8,0,0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Operaciones disponibles -->
+        <StackPanel Grid.Column="0">
+            <TextBlock Style="{StaticResource TituloSeccion}" Text="{x:Static local:Language.renombrar_operaciones}" />
             <Grid>
-                <Label Content="{x:Static local:Language.renombrar_operacion}" Height="25" HorizontalAlignment="Left" Margin="10,5,0,0" Name="Label3" VerticalAlignment="Top" Width="72" Grid.Column="1" />
-                <ComboBox Height="25" HorizontalAlignment="Left" Margin="90,5,0,0" Name="cmb_operacion" VerticalAlignment="Top" Width="290" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Label x:Name="Label3" Content="{x:Static local:Language.renombrar_operacion}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="cmb_operacion" Grid.Column="1">
                     <ComboBox.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Path=Nombre}" />
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
                 </ComboBox>
-                <StackPanel>
-                    <TextBlock x:Name="lblDescripcion" VerticalAlignment="Top" Margin="95,35,150,0" TextWrapping="Wrap"  ></TextBlock>
-                    <Grid>
-                        <WrapPanel Margin="10,0,0,0">
-                            <Label Content="{x:Static local:Language.renombrar_reemplazar}" Height="27" HorizontalAlignment="Left" Margin="0,0,0,0" Name="lbl_op1" VerticalAlignment="Top" Grid.Column="1" />
-                            <TextBox Height="23" HorizontalAlignment="Left" Margin="10,0,0,0" Name="txt_src_reemp" VerticalAlignment="Top" Width="120" Grid.Column="1"  />
-                            <Label Content="{x:Static local:Language.renombrar_por}" Height="27" HorizontalAlignment="Left" Margin="10,0,0,0" Name="lbl_op2" VerticalAlignment="Top" Grid.Column="1" />
-                            <TextBox Height="23" HorizontalAlignment="Left" Margin="10,0,0,0" Name="txt_dest_reemp" VerticalAlignment="Top" Width="120" Grid.Column="1" />
-                        </WrapPanel>
-                        <local:FAButton x:Name="btn_agregar" ButtonText="{x:Static local:Language.renombrar_agregar }" FAIcon="{x:Static fa:FontAwesome.fa_plus}"
-                            Height="23" HorizontalAlignment="Right" Margin="0,0,5,0" VerticalAlignment="Top" Width="100" Grid.Column="1" />
-                    </Grid>
-                </StackPanel>
             </Grid>
-        </GroupBox>
-        <GroupBox Margin="0,130,0,0" Height="155" VerticalAlignment="Top" Header="{x:Static local:Language.renombrar_operaciones_elegidas}">
+            <TextBlock x:Name="lblDescripcion" Style="{StaticResource TextoSecundario}" Margin="0,8,0,8" MinHeight="32" />
             <Grid>
-                <ListBox  HorizontalAlignment="Stretch" Margin="10,5,105,5" Name="lst_reemplazos" VerticalAlignment="Stretch" Grid.Column="1" />
-
-                <local:FAButton x:Name="btn_subir" ButtonText="{x:Static local:Language.renombrar_subir }" FAIcon="{x:Static fa:FontAwesome.fa_arrow_up}"
-                    Height="23" HorizontalAlignment="Right"  Margin="0,5,5,0" VerticalAlignment="Top" Width="90" Grid.Column="1" />
-                <local:FAButton x:Name="btn_bajar" ButtonText="{x:Static local:Language.renombrar_bajar }" FAIcon="{x:Static fa:FontAwesome.fa_arrow_down}"
-                    Height="23" HorizontalAlignment="Right"  Margin="0,35,5,0" VerticalAlignment="Top" Width="90" Grid.Column="1" />
-                <local:FAButton x:Name="btn_quitar" ButtonText="{x:Static local:Language.renombrar_quitar }" FAIcon="{x:Static fa:FontAwesome.fa_times}"
-                    Height="23" HorizontalAlignment="Right"  Margin="0,65,5,0" VerticalAlignment="Top" Width="90" Grid.Column="1" />
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Label x:Name="lbl_op1" Grid.Row="0" Content="{x:Static local:Language.renombrar_reemplazar}" VerticalAlignment="Center" Margin="0,0,8,6" />
+                <ui:TextBox x:Name="txt_src_reemp" Grid.Row="0" Grid.Column="1" Margin="0,0,0,6" ClearButtonEnabled="False" />
+                <Label x:Name="lbl_op2" Grid.Row="1" Content="{x:Static local:Language.renombrar_por}" VerticalAlignment="Center" Margin="0,0,8,6" />
+                <ui:TextBox x:Name="txt_dest_reemp" Grid.Row="1" Grid.Column="1" Margin="0,0,0,6" ClearButtonEnabled="False" />
             </Grid>
-        </GroupBox>
+            <ui:Button x:Name="btn_agregar" Icon="{ui:SymbolIcon Add24}" Content="{x:Static local:Language.renombrar_agregar}"
+                       HorizontalAlignment="Right" Margin="0,6,0,0" />
+        </StackPanel>
+
+        <!-- Operaciones elegidas -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.ColumnSpan="2" Style="{StaticResource TituloSeccion}" Text="{x:Static local:Language.renombrar_operaciones_elegidas}" />
+            <Border Grid.Row="1" Style="{StaticResource PanelLista}" MinHeight="120">
+                <ListBox x:Name="lst_reemplazos" Background="Transparent" BorderThickness="0"
+                         ItemContainerStyle="{StaticResource ItemCompacto}" />
+            </Border>
+            <StackPanel Grid.Row="1" Grid.Column="1" Margin="8,0,0,0">
+                <ui:Button x:Name="btn_subir" Icon="{ui:SymbolIcon ArrowUp24}" Content="{x:Static local:Language.renombrar_subir}"
+                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <ui:Button x:Name="btn_bajar" Icon="{ui:SymbolIcon ArrowDown24}" Content="{x:Static local:Language.renombrar_bajar}"
+                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,6,0,0" />
+                <ui:Button x:Name="btn_quitar" Icon="{ui:SymbolIcon Delete24}" Content="{x:Static local:Language.renombrar_quitar}"
+                           HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,6,0,0" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </UserControl>

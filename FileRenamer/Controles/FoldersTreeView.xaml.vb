@@ -5,7 +5,11 @@ Public Class FoldersTreeView
     Dim dummyNode As Object = Nothing
     Dim Listeners As New List(Of FoldersTreeViewListener)
 
-    Private Sub FoldersTreeView_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded
+    Private Sub FoldersTreeView_Initialized(sender As Object, e As EventArgs) Handles Me.Initialized
+        ' Se arma en Initialized (una sola vez y antes del Loaded de la página, que llama a NavegarA)
+        If tree_carpetas.Items.Count > 0 Then
+            Return
+        End If
         tree_carpetas.Items.Clear()
         Dim listaEspeciales As New List(Of CarpetaEspecial)
         listaEspeciales.Add(New CarpetaEspecial(Carpetas.Escritorio, Environment.GetFolderPath(Environment.SpecialFolder.Desktop)))

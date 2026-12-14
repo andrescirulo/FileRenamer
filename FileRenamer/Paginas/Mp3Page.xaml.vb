@@ -4,6 +4,7 @@ Class Mp3Page
     Implements FoldersTreeViewListener, TagResultadoListener
 
     Dim dummyNode As Object = Nothing
+    Dim inicializado As Boolean = False
 
     Public Sub New()
 
@@ -14,6 +15,12 @@ Class Mp3Page
     End Sub
 
     Private Sub RenombrarPage_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded
+        ' La página se reutiliza al navegar: se inicializa una sola vez
+        ' (antes, al volver a la página, se duplicaban las etiquetas disponibles)
+        If inicializado Then
+            Return
+        End If
+        inicializado = True
 
         Dim carpetaInicial As String = Environment.GetFolderPath(Environment.SpecialFolder.Personal)
         carpetaInicial = carpetaInicial.Replace("Mis Documentos", "Descargas")
@@ -67,7 +74,7 @@ Class Mp3Page
         End Try
     End Sub
 
-    Private Sub btn_renombrar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_renombrar.InnerButtonClick
+    Private Async Sub btn_renombrar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_renombrar.Click
         Dim elem As Mp3File
         Dim elegidos As New List(Of Mp3File)
         For Each elem In lst_files.Items
@@ -77,17 +84,15 @@ Class Mp3Page
         Next
 
         If (elegidos.Count = 0) Then
-            MsgBox(FileRenamer.Language.mp3_falta_archivo)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.mp3_falta_archivo)
             Return
         End If
 
         If (txtResultado.Text.Trim.Length = 0) Then
-            MsgBox(FileRenamer.Language.mp3_falta_formula)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.mp3_falta_formula)
             Return
         End If
 
-        Dim formRes As New ResultadoWindow
-        formRes.lst_vista_previa.Items.Clear()
 
         Dim ListaResultados As New List(Of RenombrarPreview)
         Dim setArchivos As New HashSet(Of String)
@@ -101,14 +106,10 @@ Class Mp3Page
 
         'HAY ALGUN NOMBRE REPETIDO
         If setArchivos.Count < ListaResultados.Count Then
-            MsgBox(FileRenamer.Language.mp3_repetidos)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.mp3_repetidos)
             Return
         End If
-        For Each elemDst In ListaResultados
-            formRes.lst_vista_previa.Items.Add(elemDst)
-        Next
-
-        If (formRes.ShowDialog()) Then
+        If (Await Dialogos.MostrarVistaPrevia(ListaResultados)) Then
             For Each elemDst In ListaResultados
                 Dim archInicial As String = elemDst.PathCompleto
                 Dim archFinal As String = GetDirectorio(archInicial) & elemDst.NombreNuevo
@@ -119,7 +120,7 @@ Class Mp3Page
             OnSelectedItemChanged(lbl_carpeta.Content)
             txtResultado.Text = ""
             RefrescarEjemplo()
-            MsgBox(FileRenamer.Language.mp3_correcto)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.mp3_correcto)
         End If
 
     End Sub

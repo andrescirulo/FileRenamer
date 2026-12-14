@@ -42,7 +42,7 @@
         txt_src_reemp.Text = ""
     End Sub
 
-    Private Sub btn_agregar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_agregar.InnerButtonClick
+    Private Sub btn_agregar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_agregar.Click
         Dim op As Operacion = cmb_operacion.SelectedItem.GetNewInstance()
         op.Armar(Me)
 
@@ -60,7 +60,7 @@
         End If
     End Sub
 
-    Private Sub btn_quitar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_quitar.InnerButtonClick
+    Private Sub btn_quitar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_quitar.Click
         If (lst_reemplazos.SelectedIndex >= 0) Then
             Dim op As Operacion = lst_reemplazos.SelectedItem
             lst_reemplazos.Items.Remove(lst_reemplazos.SelectedItem)
@@ -68,7 +68,7 @@
         End If
     End Sub
 
-    Private Sub btn_subir_Click(sender As Object, e As RoutedEventArgs) Handles btn_subir.InnerButtonClick
+    Private Sub btn_subir_Click(sender As Object, e As RoutedEventArgs) Handles btn_subir.Click
         If (lst_reemplazos.SelectedIndex >= 1) Then
             Dim idx = lst_reemplazos.SelectedIndex
             Dim tmp = lst_reemplazos.Items(idx - 1)
@@ -78,7 +78,7 @@
         End If
     End Sub
 
-    Private Sub btn_bajar_Click(sender As Object, e As RoutedEventArgs) Handles btn_bajar.InnerButtonClick
+    Private Sub btn_bajar_Click(sender As Object, e As RoutedEventArgs) Handles btn_bajar.Click
         If (lst_reemplazos.SelectedIndex >= 0 And lst_reemplazos.SelectedIndex < (lst_reemplazos.Items.Count - 1)) Then
             Dim idx = lst_reemplazos.SelectedIndex
             Dim tmp = lst_reemplazos.Items(idx)

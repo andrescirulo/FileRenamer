@@ -575,4 +575,31 @@ Public Class Language
             Return ResourceManager.GetString("toolbar_actualizacion", resourceCulture)
         End Get
     End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a Home.
+    '''</summary>
+    Public Shared ReadOnly Property tab_inicio() As String
+        Get
+            Return ResourceManager.GetString("tab_inicio", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a OK.
+    '''</summary>
+    Public Shared ReadOnly Property btn_aceptar() As String
+        Get
+            Return ResourceManager.GetString("btn_aceptar", resourceCulture)
+        End Get
+    End Property
+    
+    '''<summary>
+    '''  Busca una cadena traducida similar a Cancel.
+    '''</summary>
+    Public Shared ReadOnly Property btn_cancelar() As String
+        Get
+            Return ResourceManager.GetString("btn_cancelar", resourceCulture)
+        End Get
+    End Property
 End Class

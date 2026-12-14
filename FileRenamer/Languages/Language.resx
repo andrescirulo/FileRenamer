@@ -288,4 +288,13 @@
   <data name="toolbar_actualizacion" xml:space="preserve">
     <value>There is a new version available, click here</value>
   </data>
+  <data name="tab_inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="btn_aceptar" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="btn_cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
 </root>

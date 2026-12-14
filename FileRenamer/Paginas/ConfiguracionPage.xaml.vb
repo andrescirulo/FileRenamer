@@ -3,9 +3,9 @@
         HabilitarRadios()
     End Sub
 
-    Private Sub btnGuardar_Click(sender As Object, e As RoutedEventArgs) Handles btnGuardar.InnerButtonClick
+    Private Sub btnGuardar_Click(sender As Object, e As RoutedEventArgs) Handles btnGuardar.Click
         MenuContextualManager.HabilitarMenuContextual(chkHabilitar.IsChecked, radFondo.IsChecked, radExtendido.IsChecked)
-        PaginasManager.IrA(PaginasManager.PAGINA_INICIO)
+        MainWindow.NavegarA(GetType(InicioPage))
     End Sub
 
     Private Sub ConfiguracionPage_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded

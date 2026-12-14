@@ -1,46 +1,104 @@
-﻿<UserControl x:Class="InicioPage"
+﻿<Page x:Class="InicioPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:FileRenamer"
-      mc:Ignorable="d" 
-      xmlns:fa="clr-namespace:FontAwesome.Net;assembly=FontAwesome.Net"
-      d:DesignHeight="300" d:DesignWidth="480" VerticalAlignment="Center"  HorizontalAlignment="Center">
-    <Grid>
-        <Border BorderBrush="black" BorderThickness="1" Padding="10">
-        <StackPanel HorizontalAlignment="Stretch" Margin="0,0,0,0" VerticalAlignment="Center">
-            <TextBlock Background="Beige" x:Name="txtLanguage" Visibility="Collapsed"  Width="440" TextWrapping="WrapWithOverflow"  Margin="5" Padding="5" VerticalAlignment="Center" >
-                Your default language is not supported. ¿Would help us translate our app? Please contact me to 
-                andres.cirulo@gmail.com
-                <Button x:Name="btnMail" Content="Copy Address" HorizontalAlignment="Center" Margin="0" FontSize="8pt" VerticalAlignment="Top" Width="80" Padding="2"/>
-            </TextBlock>
-            <WrapPanel>
-                <local:FAButton x:Name="btnRenombrar" ButtonText="{x:Static local:Language.tab_renombrar_archivos }" FAIcon="{x:Static fa:FontAwesome.fa_pencil}"
-                                HorizontalAlignment="Left"  Margin="0,0,0,0" VerticalAlignment="Top" Width="170" Height="40"/>
-                    <TextBlock Margin="10,0,0,0" Width="270" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.inicio_renombrar}" />
-            </WrapPanel>
-            <WrapPanel>
-                <local:FAButton x:Name="btnSubtitulos" ButtonText="{x:Static local:Language.tab_renombrar_subtitulos}" FAIcon="{x:Static fa:FontAwesome.fa_file_video_o}"
-                                HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Width="170" Height="40"/>
-                    <TextBlock Margin="10,5,0,0" Width="270" HorizontalAlignment="Left"  VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.inicio_subtitulos}"/>
-            </WrapPanel>
-            <WrapPanel>
-                    <local:FAButton x:Name="btnMp3" ButtonText="{x:Static local:Language.tab_renombrar_mp3}" FAIcon="{x:Static fa:FontAwesome.fa_music}"
-                            HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Width="170" Height="40"/>
-                    <TextBlock Margin="10,5,0,0" Width="270" HorizontalAlignment="Left"  VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.inicio_mp3}"/>
-            </WrapPanel>
-            <WrapPanel>
-                <local:FAButton x:Name="btnConfiguracion" ButtonText="{x:Static local:Language.tab_configuracion}" FAIcon="{x:Static fa:FontAwesome.fa_cog}"
-                                HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Width="170" Height="40"/>
-                    <TextBlock Margin="10,5,0,0" Width="270" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.inicio_configuracion}"  />
-            </WrapPanel>
-            <WrapPanel>
-                <local:FAButton x:Name="btnAcercaDe" ButtonText="{x:Static local:Language.tab_acerca_de }" FAIcon="{x:Static fa:FontAwesome.fa_info}"
-                                HorizontalAlignment="Center" Margin="0,10,0,0" VerticalAlignment="Top" Width="170" Height="40"/>
-                    <TextBlock Margin="10,5,0,0" Width="270" HorizontalAlignment="Left" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.inicio_acerca_de}"  />
-            </WrapPanel>
-        </StackPanel>
-        </Border>
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d"
+      d:DesignHeight="700" d:DesignWidth="1000"
+      ScrollViewer.CanContentScroll="True"
+      Title="Inicio">
+    <Page.Resources>
+        <!-- Tarjeta grande: ícono arriba, título y descripción centrados -->
+        <Style x:Key="TarjetaPrincipal" TargetType="{x:Type ui:CardAction}" BasedOn="{StaticResource {x:Type ui:CardAction}}">
+            <Setter Property="IsChevronVisible" Value="False" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="Padding" Value="24" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="IconoTarjeta" TargetType="{x:Type ui:SymbolIcon}">
+            <Setter Property="FontSize" Value="56" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        </Style>
+        <Style x:Key="TituloTarjeta" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="DescripcionTarjeta" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextoSecundario}">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="MaxWidth" Value="240" />
+            <!-- Alto fijo de 3 líneas para que los íconos de las tarjetas queden alineados -->
+            <Setter Property="Height" Value="60" />
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="18,18,18,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="220" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="AC FileRenamer" FontSize="28" FontWeight="SemiBold" Margin="6,0,6,12" />
+
+        <!-- Aviso si el idioma del sistema no está traducido -->
+        <ui:InfoBar x:Name="infoIdioma" Grid.Row="1" Severity="Warning" IsClosable="False" IsOpen="False" Margin="6,0,6,12"
+                    Title="Your default language is not supported."
+                    Message="¿Would help us translate our app? Please contact me to andres.cirulo@gmail.com">
+            <ui:Button x:Name="btnMail" Icon="{ui:SymbolIcon Copy24}" Content="Copy Address" Margin="0,4,0,8" />
+        </ui:InfoBar>
+
+        <!-- Acciones principales: ocupan todo el alto disponible -->
+        <UniformGrid Grid.Row="2" Columns="3" Rows="1">
+            <ui:CardAction x:Name="btnRenombrar" Style="{StaticResource TarjetaPrincipal}">
+                <StackPanel>
+                    <ui:SymbolIcon Symbol="Rename24" Style="{StaticResource IconoTarjeta}" />
+                    <TextBlock Style="{StaticResource TituloTarjeta}" Text="{x:Static local:Language.tab_renombrar_archivos}" />
+                    <TextBlock Style="{StaticResource DescripcionTarjeta}" Text="{x:Static local:Language.inicio_renombrar}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction x:Name="btnSubtitulos" Style="{StaticResource TarjetaPrincipal}">
+                <StackPanel>
+                    <ui:SymbolIcon Symbol="ClosedCaption24" Style="{StaticResource IconoTarjeta}" />
+                    <TextBlock Style="{StaticResource TituloTarjeta}" Text="{x:Static local:Language.tab_renombrar_subtitulos}" />
+                    <TextBlock Style="{StaticResource DescripcionTarjeta}" Text="{x:Static local:Language.inicio_subtitulos}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction x:Name="btnMp3" Style="{StaticResource TarjetaPrincipal}">
+                <StackPanel>
+                    <ui:SymbolIcon Symbol="MusicNote224" Style="{StaticResource IconoTarjeta}" />
+                    <TextBlock Style="{StaticResource TituloTarjeta}" Text="{x:Static local:Language.tab_renombrar_mp3}" />
+                    <TextBlock Style="{StaticResource DescripcionTarjeta}" Text="{x:Static local:Language.inicio_mp3}" />
+                </StackPanel>
+            </ui:CardAction>
+        </UniformGrid>
+
+        <!-- Opciones secundarias -->
+        <UniformGrid Grid.Row="3" Columns="2" Rows="1">
+            <ui:CardAction x:Name="btnConfiguracion" Icon="{ui:SymbolIcon Settings24}" Margin="6">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="{x:Static local:Language.tab_configuracion}" />
+                    <TextBlock Style="{StaticResource TextoSecundario}" Text="{x:Static local:Language.inicio_configuracion}" />
+                </StackPanel>
+            </ui:CardAction>
+            <ui:CardAction x:Name="btnAcercaDe" Icon="{ui:SymbolIcon Info24}" Margin="6">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="{x:Static local:Language.tab_acerca_de}" />
+                    <TextBlock Style="{StaticResource TextoSecundario}" Text="{x:Static local:Language.inicio_acerca_de}" />
+                </StackPanel>
+            </ui:CardAction>
+        </UniformGrid>
     </Grid>
-</UserControl>
+</Page>

@@ -5,8 +5,14 @@ Class RenombrarPage
     Implements FoldersTreeViewListener, OperacionesContainerListener
 
     Dim dummyNode As Object = Nothing
+    Dim inicializado As Boolean = False
 
     Private Sub RenombrarPage_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded
+        ' La página se reutiliza al navegar: se inicializa una sola vez para conservar el estado
+        If inicializado Then
+            Return
+        End If
+        inicializado = True
 
         Dim carpetaInicial As String = Environment.GetFolderPath(Environment.SpecialFolder.Personal)
         carpetaInicial = carpetaInicial.Replace("Mis Documentos", "Descargas")
@@ -78,7 +84,7 @@ Class RenombrarPage
         OnSelectedItemChanged(lbl_carpeta.Content)
     End Sub
 
-    Private Sub btn_renombrar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_renombrar.InnerButtonClick
+    Private Async Sub btn_renombrar_Click(ByVal sender As System.Object, ByVal e As System.Windows.RoutedEventArgs) Handles btn_renombrar.Click
         Dim elegidos As New List(Of String)
         Dim elem As FolderCheckElem
         For Each elem In lst_files.Items
@@ -89,7 +95,7 @@ Class RenombrarPage
 
         'HAGO VALIDACIONES
         If (elegidos.Count = 0) Then
-            MsgBox(FileRenamer.Language.renombrar_error_archivos)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.renombrar_error_archivos)
             Return
         End If
 
@@ -98,15 +104,13 @@ Class RenombrarPage
         Dim opsArchsDirectorios As List(Of Operacion) = opsArchsDirectoriosCont.ObtenerOperaciones()
 
         If ((opsArchivos.Count + opsDirectorios.Count + opsArchsDirectorios.Count) = 0) Then
-            MsgBox(FileRenamer.Language.renombrar_error_operaciones)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.renombrar_error_operaciones)
             Return
         End If
 
         Dim mainDir As String = lbl_carpeta.Content
         Dim op As Operacion
-        Dim formRes As New ResultadoWindow
-
-        formRes.lst_vista_previa.Items.Clear()
+        Dim vistaPrevia As New List(Of RenombrarPreview)
 
         Dim listaResArchivos As New List(Of RenombrarPreview)
         Dim listaResDirectorios As New List(Of RenombrarPreview)
@@ -132,10 +136,10 @@ Class RenombrarPage
         Next
 
         For Each preview In listaResDirectorios
-            formRes.lst_vista_previa.Items.Add(preview)
+            vistaPrevia.Add(preview)
         Next
         For Each preview In listaResArchivos
-            formRes.lst_vista_previa.Items.Add(preview)
+            vistaPrevia.Add(preview)
         Next
         If (opsArchsDirectorios.Count > 0) Then
             For Each dire In listaResDirectorios
@@ -153,12 +157,12 @@ Class RenombrarPage
                 listaResSubArchivos.AddRange(subListaPreview)
             Next
             For Each preview In listaResSubArchivos
-                formRes.lst_vista_previa.Items.Add(preview)
+                vistaPrevia.Add(preview)
             Next
         End If
 
 
-        If (formRes.ShowDialog()) Then
+        If (Await Dialogos.MostrarVistaPrevia(vistaPrevia)) Then
             For Each preview In listaResArchivos
                 Dim arch As String = preview.PathCompleto
                 Dim nombreInicial = preview.NombreActual
@@ -224,7 +228,7 @@ Class RenombrarPage
                 opsArchivosCont.LimpiarOperaciones()
                 opsDirectoriosCont.LimpiarOperaciones()
                 opsArchsDirectoriosCont.LimpiarOperaciones()
-                MsgBox(FileRenamer.Language.renombrar_correcto)
+                Await Dialogos.MostrarMensaje(FileRenamer.Language.renombrar_correcto)
             End If
 
     End Sub

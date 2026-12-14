@@ -7,8 +7,14 @@ Public Class SubtitulosPage
     Dim listaSubtitulos As List(Of Subtitulo)
 
     Dim dummyNode As Object = Nothing
+    Dim inicializado As Boolean = False
 
     Private Sub SubtitulosPage_Loaded(sender As Object, e As RoutedEventArgs) Handles Me.Loaded
+        ' La página se reutiliza al navegar: se inicializa una sola vez para conservar el estado
+        If inicializado Then
+            Return
+        End If
+        inicializado = True
 
         Dim carpetaInicial As String = Environment.GetFolderPath(Environment.SpecialFolder.Personal)
         carpetaInicial = carpetaInicial.Replace("Mis Documentos", "Descargas")
@@ -46,21 +52,21 @@ Public Class SubtitulosPage
         Next
     End Sub
 
-    Private Sub btnMarcar_Click(sender As Object, e As RoutedEventArgs) Handles btnMarcar.InnerButtonClick
+    Private Sub btnMarcar_Click(sender As Object, e As RoutedEventArgs) Handles btnMarcar.Click
         Dim elem As FilaSubtitulo
         For Each elem In lstVideos.Items
             elem.SetSelected(True)
         Next
     End Sub
 
-    Private Sub btnDesmarcar_Click(sender As Object, e As RoutedEventArgs) Handles btnDesmarcar.InnerButtonClick
+    Private Sub btnDesmarcar_Click(sender As Object, e As RoutedEventArgs) Handles btnDesmarcar.Click
         Dim elem As FilaSubtitulo
         For Each elem In lstVideos.Items
             elem.SetSelected(False)
         Next
     End Sub
 
-    Private Sub btnRenombrar_Click(sender As Object, e As RoutedEventArgs) Handles btnRenombrar.InnerButtonClick
+    Private Async Sub btnRenombrar_Click(sender As Object, e As RoutedEventArgs) Handles btnRenombrar.Click
         Dim vids As New List(Of Video)
         Dim elem As FilaSubtitulo
         For Each elem In lstVideos.Items
@@ -70,12 +76,12 @@ Public Class SubtitulosPage
         Next
         'HAGO VALIDACIONES
         If (vids.Count = 0) Then
-            MsgBox(FileRenamer.Language.subtitulos_error_archivos)
+            Await Dialogos.MostrarMensaje(FileRenamer.Language.subtitulos_error_archivos)
             Return
         End If
 
         SubtitulosManager.RenombrarSubtitulos(vids)
-        MsgBox(vids.Count & " Subtitulos Renombrados!")
+        Await Dialogos.MostrarMensaje(vids.Count & " Subtitulos Renombrados!")
         CargarListaVideos(lbl_carpeta.Content)
     End Sub
 

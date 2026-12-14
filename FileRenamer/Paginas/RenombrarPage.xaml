@@ -1,52 +1,65 @@
-﻿<UserControl x:Class="RenombrarPage"
+﻿<Page x:Class="RenombrarPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:FileRenamer"  
-      mc:Ignorable="d" 
-      xmlns:fa="clr-namespace:FontAwesome.Net;assembly=FontAwesome.Net"
-      d:DesignHeight="690" d:DesignWidth="775" Height="690" Width="775">
-    <Grid>
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:FileRenamer"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      mc:Ignorable="d"
+      d:DesignHeight="690" d:DesignWidth="900"
+      ScrollViewer.CanContentScroll="True"
+      Title="Renombrar">
+    <Grid Margin="16">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250"/>
-            <ColumnDefinition Width="525*"/>
+            <ColumnDefinition Width="280" />
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <local:BackButton x:Name="btnAtras" VerticalAlignment="top" HorizontalAlignment="Left" Margin="10,10,10,10" Grid.Column="0"></local:BackButton>
-        <local:FoldersTreeView x:Name="tree_carpetas" Grid.Column="0" Margin="10,50,10,10"></local:FoldersTreeView>
 
-        <Label Content="{x:Static local:Language.renombrar_sin_seleccionar}" Height="27" HorizontalAlignment="Left" Margin="6,30,0,0" Name="lbl_carpeta" VerticalAlignment="Top" Width="481" Grid.Column="1"  />
-        <WrapPanel Height="20" HorizontalAlignment="Left" Margin="20,60,0,0" VerticalAlignment="Top" Grid.Column="1">
-            <CheckBox Height="17" HorizontalAlignment="Left" Margin="0,0,0,0" Name="chk_directorios" VerticalAlignment="Top" Width="120" Content="{x:Static local:Language.renombrar_incluir_directorios}"></CheckBox>
-            <CheckBox Height="17" HorizontalAlignment="Left" Margin="20,0,0,0" Name="chk_subcarpetas" VerticalAlignment="Top" Width="120" Content="{x:Static local:Language.renombrar_incluir_subcarpetas}"></CheckBox>
-        </WrapPanel>
-        <ListBox Height="200" HorizontalAlignment="Stretch" Margin="10,100,10,0" Name="lst_files" VerticalAlignment="Top" SelectionMode="Single" Grid.Column="1" >
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Path=Name}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <local:FoldersTreeView x:Name="tree_carpetas" Grid.Column="0" Margin="0,0,16,0" />
 
-        <TabControl Grid.Column="1" HorizontalAlignment="Stretch"  Margin="10,315,10,60" VerticalAlignment="Stretch" >
-            <TabItem Header="Archivos (0)" x:Name="tabOpsArchivosCont">
-                <Grid Background="#FFE5E5E5">
-                    <local:OperacionesContainer x:Name="opsArchivosCont"></local:OperacionesContainer>
-                </Grid>
-            </TabItem>
-            <TabItem Header="Directorios (0)" x:Name="tabOpsDirectoriosCont">
-                <Grid Background="#FFE5E5E5">
-                    <local:OperacionesContainer x:Name="opsDirectoriosCont"></local:OperacionesContainer>
-                </Grid>
-            </TabItem>
-            <TabItem Header="Archivos de Directorios (0)" x:Name="tabOpsArchsDirectoriosCont">
-                <Grid Background="#FFE5E5E5">
-                    <local:OperacionesContainer x:Name="opsArchsDirectoriosCont"></local:OperacionesContainer>
-                </Grid>
-            </TabItem>
-        </TabControl>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" MinHeight="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
 
-        <local:FAButton x:Name="btn_renombrar" ButtonText="{x:Static local:Language.renombrar_vista_previa }" FAIcon="{x:Static fa:FontAwesome.fa_search}"
-                    Height="40" HorizontalAlignment="Right" Margin="0,0,10,10" VerticalAlignment="Bottom" Width="130" Grid.Column="1" />
+            <StackPanel Grid.Row="0">
+                <Label x:Name="lbl_carpeta" Content="{x:Static local:Language.renombrar_sin_seleccionar}" FontWeight="SemiBold" />
+                <WrapPanel Margin="0,0,0,8">
+                    <CheckBox x:Name="chk_directorios" Content="{x:Static local:Language.renombrar_incluir_directorios}" Margin="0,0,24,0" />
+                    <CheckBox x:Name="chk_subcarpetas" Content="{x:Static local:Language.renombrar_incluir_subcarpetas}" />
+                </WrapPanel>
+            </StackPanel>
+
+            <Border Grid.Row="1" Style="{StaticResource PanelLista}">
+                <ListBox x:Name="lst_files" SelectionMode="Single" Background="Transparent" BorderThickness="0"
+                         ItemContainerStyle="{StaticResource ItemCompacto}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Path=Name}" Style="{StaticResource CheckCompacto}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <TabControl Grid.Row="2" Margin="0,12,0,0">
+                <TabItem Header="Archivos (0)" x:Name="tabOpsArchivosCont">
+                    <local:OperacionesContainer x:Name="opsArchivosCont" Margin="8" />
+                </TabItem>
+                <TabItem Header="Directorios (0)" x:Name="tabOpsDirectoriosCont">
+                    <local:OperacionesContainer x:Name="opsDirectoriosCont" Margin="8" />
+                </TabItem>
+                <TabItem Header="Archivos de Directorios (0)" x:Name="tabOpsArchsDirectoriosCont">
+                    <local:OperacionesContainer x:Name="opsArchsDirectoriosCont" Margin="8" />
+                </TabItem>
+            </TabControl>
+
+            <ui:Button x:Name="btn_renombrar" Grid.Row="3" Icon="{ui:SymbolIcon Eye24}"
+                       Content="{x:Static local:Language.renombrar_vista_previa}" Appearance="Primary"
+                       HorizontalAlignment="Right" Margin="0,12,0,0" />
+        </Grid>
     </Grid>
-</UserControl>
+</Page>

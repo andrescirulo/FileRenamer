@@ -1,17 +1,73 @@
-﻿<Window x:Class="MainWindow"
+﻿<ui:FluentWindow x:Class="MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FileRenamer"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         mc:Ignorable="d"
-        Title="AC FileRenamer"  Background="#FFD4D0C8" WindowStartupLocation="CenterScreen" Icon="Main.ico" ResizeMode="CanMinimize" SizeToContent="WidthAndHeight">
+        Title="AC FileRenamer" Icon="Main.ico"
+        Width="1100" Height="780" MinWidth="900" MinHeight="640"
+        ExtendsContentIntoTitleBar="True"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        WindowBackdropType="Mica"
+        WindowCornerPreference="Round"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        <Grid Name="PanelPrincipal">
-            
-        </Grid>
-        <ToolBar Name="toolbarUpdate" BorderBrush="DarkGray" BorderThickness="1" Height="35" VerticalAlignment="bottom" Visibility="Collapsed" >
-            <Label Name="lblUpdate" Content="{x:Static local:Language.toolbar_actualizacion}"></Label>
-        </ToolBar>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar x:Name="TitleBar" Grid.Row="0" Title="AC FileRenamer" CanMaximize="True">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Main.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <ui:NavigationView x:Name="BarraNavegacion" Grid.Row="1"
+                           PaneDisplayMode="LeftFluent"
+                           IsPaneToggleVisible="False"
+                           IsBackButtonVisible="Collapsed">
+            <ui:NavigationView.MenuItems>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Home24}" TargetPageType="{x:Type local:InicioPage}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_inicio}" />
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Rename24}" TargetPageType="{x:Type local:RenombrarPage}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_renombrar_archivos}" />
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon ClosedCaption24}" TargetPageType="{x:Type local:SubtitulosPage}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_renombrar_subtitulos}" />
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon MusicNote224}" TargetPageType="{x:Type local:Mp3Page}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_renombrar_mp3}" />
+                </ui:NavigationViewItem>
+            </ui:NavigationView.MenuItems>
+            <ui:NavigationView.FooterMenuItems>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Settings24}" TargetPageType="{x:Type local:ConfiguracionPage}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_configuracion}" />
+                </ui:NavigationViewItem>
+                <ui:NavigationViewItem Icon="{ui:SymbolIcon Info24}" TargetPageType="{x:Type local:AcercaDePage}"
+                                       NavigationCacheMode="Required" Cursor="Hand">
+                    <TextBlock FontSize="10" TextAlignment="Center" TextWrapping="Wrap" Text="{x:Static local:Language.tab_acerca_de}" />
+                </ui:NavigationViewItem>
+            </ui:NavigationView.FooterMenuItems>
+        </ui:NavigationView>
+
+        <!-- Aviso de nueva versión (reemplaza a la antigua barra inferior) -->
+        <ui:InfoBar x:Name="infoActualizacion" Grid.Row="2" Margin="12,0,12,12"
+                    Severity="Informational" IsClosable="True" IsOpen="False"
+                    Message="{x:Static local:Language.toolbar_actualizacion}"
+                    Cursor="Hand" />
+
+        <!-- Host de los diálogos (vista previa, mensajes). Debe ser el último elemento para quedar encima -->
+        <ui:ContentDialogHost x:Name="RootDialogHost" Grid.RowSpan="3" />
     </Grid>
-</Window>
+</ui:FluentWindow>

@@ -24,20 +24,21 @@
         SetAgregado(False)
     End Sub
 
+    ' Colores del tema actual (claro u oscuro), no fijos
     Private Sub lblArrow_MouseEnter(sender As Object, e As MouseEventArgs) Handles lblArrow.MouseEnter
-        lblArrow.Foreground = New SolidColorBrush(Color.FromRgb(80, 80, 80))
+        lblArrow.SetResourceReference(ForegroundProperty, "TextFillColorPrimaryBrush")
     End Sub
 
     Private Sub lblArrow_MouseLeave(sender As Object, e As MouseEventArgs) Handles lblArrow.MouseLeave
-        lblArrow.Foreground = New SolidColorBrush(Color.FromRgb(0, 0, 0))
+        lblArrow.SetResourceReference(ForegroundProperty, "TextFillColorSecondaryBrush")
     End Sub
 
     Public Sub SetAgregado(agregado As Boolean)
         Me.Agregado = agregado
         If (Me.Agregado) Then
-            lblArrow.Text = FontAwesome.Net.FontAwesome.fa_times
+            lblArrow.Symbol = Wpf.Ui.Controls.SymbolRegular.Dismiss24
         Else
-            lblArrow.Text = FontAwesome.Net.FontAwesome.fa_plus
+            lblArrow.Symbol = Wpf.Ui.Controls.SymbolRegular.Add24
         End If
     End Sub
 
